@@ -1,0 +1,6 @@
+{
+  "name": "Vértice ITSM",
+  "description": "Plataforma corporativa completa de Gestão de Serviços de TI (ITSM) com Service Desk ITIL, Kanban, CMDB, Catálogo de Serviços, CAB e Controle de SLA.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

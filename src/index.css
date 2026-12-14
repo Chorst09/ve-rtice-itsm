@@ -1,0 +1,275 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: light;
+  --app-canvas: #EEF4FB;
+  --app-surface: #FFFFFF;
+  --app-surface-subtle: #F4F8FD;
+  --app-rail: #07142C;
+  --app-border: #D5E2F1;
+  --app-text: #0B162C;
+  --app-text-muted: #556987;
+}
+
+.dark {
+  color-scheme: dark;
+  --app-canvas: #040B1A;
+  --app-surface: #07142C;
+  --app-surface-subtle: #0A1B3B;
+  --app-rail: #040D1F;
+  --app-border: #142D57;
+  --app-text: #F1F6FF;
+  --app-text-muted: #8CA3C7;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--app-canvas);
+    color: var(--app-text);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  .dark body {
+    background-color: #040B1A;
+    background-image:
+      radial-gradient(ellipse 70% 45% at 65% -10%, rgba(14, 165, 233, 0.14), transparent 70%),
+      radial-gradient(ellipse 50% 40% at 15% 15%, rgba(99, 102, 241, 0.10), transparent 70%);
+    background-attachment: fixed;
+    letter-spacing: 0.005em;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  input,
+  select,
+  textarea {
+    color: var(--app-text);
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: var(--app-text-muted);
+    opacity: 0.78;
+  }
+
+  option {
+    background-color: var(--app-surface);
+    color: var(--app-text);
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    transition-property: color, background-color, border-color, box-shadow, opacity, transform;
+    transition-duration: 150ms;
+    transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  :focus-visible {
+    outline: 2px solid #22d3ee;
+    outline-offset: 2px;
+  }
+}
+
+/* Harmonização oceânica profunda para superfícies em todo o sistema no modo escuro */
+.dark .bg-slate-900 {
+  background-color: rgba(7, 20, 44, 0.92);
+  box-shadow: inset 0 1px 0 rgba(56, 189, 248, 0.07);
+}
+
+.dark .bg-slate-950,
+.dark .bg-slate-950\/60,
+.dark .bg-slate-950\/50,
+.dark .bg-slate-950\/40 {
+  background-color: rgba(4, 13, 31, 0.85);
+}
+
+.dark .bg-slate-800,
+.dark .bg-slate-800\/80,
+.dark .bg-slate-800\/70 {
+  background-color: rgba(13, 32, 66, 0.85);
+}
+
+.dark .border-slate-800,
+.dark .border-slate-800\/90,
+.dark .border-slate-800\/80 {
+  border-color: rgba(23, 52, 99, 0.85);
+}
+
+.dark .border-slate-700,
+.dark .border-slate-700\/80 {
+  border-color: rgba(32, 70, 128, 0.85);
+}
+
+/* Cartões luminosos inspirados no painel Double / Nexos */
+.luminous-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  border-width: 1px;
+  background-color: #FFFFFF;
+}
+
+.dark .luminous-card {
+  background: linear-gradient(155deg, rgba(10, 26, 56, 0.94) 0%, rgba(6, 17, 38, 0.96) 100%);
+  backdrop-filter: blur(10px);
+}
+
+.luminous-cyan {
+  border-color: rgba(14, 165, 233, 0.35);
+  box-shadow: 0 4px 20px -8px rgba(14, 165, 233, 0.18);
+}
+.dark .luminous-cyan {
+  border-color: rgba(34, 211, 238, 0.42);
+  box-shadow: 0 0 26px -10px rgba(34, 211, 238, 0.32), inset 0 1px 0 rgba(34, 211, 238, 0.16);
+}
+
+.luminous-violet {
+  border-color: rgba(139, 92, 246, 0.35);
+  box-shadow: 0 4px 20px -8px rgba(139, 92, 246, 0.18);
+}
+.dark .luminous-violet {
+  border-color: rgba(167, 139, 250, 0.42);
+  box-shadow: 0 0 26px -10px rgba(139, 92, 246, 0.32), inset 0 1px 0 rgba(167, 139, 250, 0.16);
+}
+
+.luminous-amber {
+  border-color: rgba(245, 158, 11, 0.38);
+  box-shadow: 0 4px 20px -8px rgba(245, 158, 11, 0.16);
+}
+.dark .luminous-amber {
+  border-color: rgba(251, 191, 36, 0.44);
+  box-shadow: 0 0 26px -10px rgba(245, 158, 11, 0.3), inset 0 1px 0 rgba(251, 191, 36, 0.16);
+}
+
+.luminous-emerald {
+  border-color: rgba(16, 185, 129, 0.35);
+  box-shadow: 0 4px 20px -8px rgba(16, 185, 129, 0.18);
+}
+.dark .luminous-emerald {
+  border-color: rgba(52, 211, 153, 0.42);
+  box-shadow: 0 0 26px -10px rgba(16, 185, 129, 0.32), inset 0 1px 0 rgba(52, 211, 153, 0.16);
+}
+
+.luminous-indigo {
+  border-color: rgba(99, 102, 241, 0.35);
+  box-shadow: 0 4px 20px -8px rgba(99, 102, 241, 0.18);
+}
+.dark .luminous-indigo {
+  border-color: rgba(129, 140, 248, 0.44);
+  box-shadow: 0 0 26px -10px rgba(99, 102, 241, 0.32), inset 0 1px 0 rgba(129, 140, 248, 0.16);
+}
+
+.luminous-slate {
+  border-color: #D5E2F1;
+}
+.dark .luminous-slate {
+  border-color: rgba(28, 62, 117, 0.78);
+  box-shadow: 0 8px 28px -14px rgba(2, 132, 199, 0.22), inset 0 1px 0 rgba(148, 163, 184, 0.08);
+}
+
+/* Caixas de ícone com brilho suave */
+.icon-tile-cyan {
+  background: linear-gradient(135deg, rgba(14, 165, 233, 0.14), rgba(6, 182, 212, 0.08));
+  border: 1px solid rgba(34, 211, 238, 0.38);
+  color: #0284c7;
+}
+.dark .icon-tile-cyan {
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.20), rgba(14, 165, 233, 0.08));
+  border: 1px solid rgba(34, 211, 238, 0.48);
+  color: #22d3ee;
+  box-shadow: 0 0 16px -4px rgba(34, 211, 238, 0.45);
+}
+
+.icon-tile-violet {
+  background: linear-gradient(135deg, rgba(139, 92, 246, 0.14), rgba(168, 85, 247, 0.08));
+  border: 1px solid rgba(167, 139, 250, 0.38);
+  color: #7c3aed;
+}
+.dark .icon-tile-violet {
+  background: linear-gradient(135deg, rgba(167, 139, 250, 0.22), rgba(139, 92, 246, 0.08));
+  border: 1px solid rgba(167, 139, 250, 0.48);
+  color: #c4b5fd;
+  box-shadow: 0 0 16px -4px rgba(139, 92, 246, 0.45);
+}
+
+.icon-tile-amber {
+  background: linear-gradient(135deg, rgba(245, 158, 11, 0.14), rgba(234, 179, 8, 0.08));
+  border: 1px solid rgba(251, 191, 36, 0.42);
+  color: #d97706;
+}
+.dark .icon-tile-amber {
+  background: linear-gradient(135deg, rgba(251, 191, 36, 0.20), rgba(245, 158, 11, 0.08));
+  border: 1px solid rgba(251, 191, 36, 0.48);
+  color: #fbbf24;
+  box-shadow: 0 0 16px -4px rgba(245, 158, 11, 0.42);
+}
+
+.icon-tile-emerald {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(20, 184, 166, 0.08));
+  border: 1px solid rgba(52, 211, 153, 0.38);
+  color: #059669;
+}
+.dark .icon-tile-emerald {
+  background: linear-gradient(135deg, rgba(52, 211, 153, 0.20), rgba(16, 185, 129, 0.08));
+  border: 1px solid rgba(52, 211, 153, 0.48);
+  color: #34d399;
+  box-shadow: 0 0 16px -4px rgba(16, 185, 129, 0.45);
+}
+
+.icon-tile-indigo {
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.14), rgba(59, 130, 246, 0.08));
+  border: 1px solid rgba(129, 140, 248, 0.38);
+  color: #4f46e5;
+}
+.dark .icon-tile-indigo {
+  background: linear-gradient(135deg, rgba(129, 140, 248, 0.22), rgba(79, 70, 229, 0.08));
+  border: 1px solid rgba(129, 140, 248, 0.48);
+  color: #a5b4fc;
+  box-shadow: 0 0 16px -4px rgba(99, 102, 241, 0.45);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Scrollbar sutil corporativa adaptada aos dois temas */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(56, 189, 248, 0.28);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(56, 189, 248, 0.48);
+}
+
+.dark ::-webkit-scrollbar-thumb {
+  background: rgba(34, 211, 238, 0.24);
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: rgba(34, 211, 238, 0.46);
+}

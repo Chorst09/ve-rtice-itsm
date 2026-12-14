@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vértice ITSM — Central de Serviços e Operações de TI</title>
+    <meta
+      name="description"
+      content="Plataforma corporativa completa de Gestão de Serviços de TI (ITSM) com Service Desk ITIL, Kanban, CMDB, Catálogo de Serviços, CAB e Controle de SLA."
+    />
+    <meta property="og:title" content="Vértice ITSM — Central de Serviços e Operações de TI" />
+    <meta
+      property="og:description"
+      content="Plataforma corporativa completa de Gestão de Serviços de TI (ITSM) com Service Desk ITIL, Kanban, CMDB, Catálogo de Serviços, CAB e Controle de SLA."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('vertice_theme');
+          var prefersDark =
+            window.matchMedia &&
+            window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#F2F5F9] text-slate-900 antialiased dark:bg-[#080D18] dark:text-slate-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
